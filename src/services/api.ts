@@ -1,7 +1,6 @@
-/*
 import axios from "axios";
 
-// Tạo instance axios với baseURL trỏ tới backend Node.js
+// Tạo instance axios với baseURL trỏ tới backend 
 const api = axios.create({
   baseURL: "http://localhost:5000/api", 
   headers: {
@@ -22,4 +21,11 @@ export const authApi = {
     birthday: string;
     address: string;
   }) => api.post("/auth/register", data),
-};*/
+
+  //update thông tin cá nhân
+  updateProfile: (data: any, token: string | null) =>
+    api.put("/auth/profile", data, {
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+
+};

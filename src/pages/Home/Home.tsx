@@ -1,12 +1,16 @@
 import { HeroSection } from "./HeroSection";
-import { ServiceGrid } from "./ServiceGrid";
-
+import { Services } from "./Services";
+import { Specialties } from "./Specialties";
+import { FeaturedDoctors } from "./FeaturedDoctors";
+import { RemoteConsultation } from "./RemoteConsultation";
 export default function Home() {
   return (
     <>
       <HeroSection />
-      <ServiceGrid />
+      <Services />
+      <Specialties />
+      <FeaturedDoctors />
+      <RemoteConsultation />
     </>
   );
 }
-

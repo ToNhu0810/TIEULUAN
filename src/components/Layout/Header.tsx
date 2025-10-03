@@ -1,10 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { FaTiktok, FaFacebook, FaYoutube } from "react-icons/fa";
 import { SiZalo } from "react-icons/si";
-import { MdHeadsetMic, MdOutlinePhoneAndroid, MdPerson } from 'react-icons/md';
+import { MdHeadsetMic, MdOutlinePhoneAndroid, MdPerson } from "react-icons/md";
 import { LanguageSelect } from "../../components/Layout/LanguageSelect";
+import logoImg from "../../assets/logo.png";
+import { FiMenu } from "react-icons/fi";
+import { FaClockRotateLeft, FaRegHandshake } from "react-icons/fa6";
+import { Account } from "../../components/Account";
 
 const Wrapper = styled.header`
   background: #fff;
@@ -24,9 +28,15 @@ const Container = styled.div`
   align-items: center;
 `;
 
+const LogoImage = styled.img`
+  width: 45px;
+  height: 45px;
+  margin-right: 8px;
+`;
+
 const Logo = styled(Link)`
   grid-row: 1 / span 2;
-  font-size: 32px;
+  font-size: 27px;
   font-weight: 700;
   color: #00a6e9;
   text-decoration: none;
@@ -40,6 +50,7 @@ const TopRow = styled.div`
   justify-content: space-between;
   align-items: center;
   padding-bottom: 6px;
+  margin-left: 24px;
   border-bottom: 1px solid #eee;
 `;
 
@@ -82,7 +93,7 @@ const Socials = styled.div`
 const Actions = styled.div`
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 35px;
 
   .download {
     background: #ffb74d;
@@ -124,6 +135,7 @@ const BottomRow = styled.div`
   align-items: center;
   justify-content: space-between;
   margin-top: 4px;
+  margin-left: 24px;
 `;
 
 const Hotline = styled.div`
@@ -159,16 +171,28 @@ const Nav = styled.nav`
   display: flex;
   gap: 28px;
   position: relative;
-
+  padding-top: 12px;
   a {
     text-decoration: none;
     color: #0d1b2a;
     font-weight: 600;
     font-size: 15px;
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 
     &:hover {
       color: #00a6e9;
+    }
+    svg {
+      font-size: 18px;
+      color: #00a6e9;
+      transition: color 0.3s ease;
+    }
+
+    &:hover svg {
+      color: #007bbd;
     }
   }
 `;
@@ -181,7 +205,7 @@ const Dropdown = styled.div`
   border: 1px solid #eee;
   border-radius: 6px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  min-width: 220px;
+  min-width: 200px;
   display: none;
   flex-direction: column;
   z-index: 999;
@@ -205,6 +229,17 @@ const NavItem = styled.div`
   &:hover ${Dropdown} {
     display: flex;
   }
+`;
+
+const MenuButton = styled.div`
+  cursor: pointer;
+  font-size: 20px;
+  color: #0d1b2a;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-top: -4px;
 `;
 
 const NoticeBar = styled.div`
@@ -234,10 +269,14 @@ const NoticeBar = styled.div`
 `;
 
 export const Header: React.FC = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <Wrapper>
       <Container>
-        <Logo to="/">CareFirst</Logo>
+        <Logo to="/">
+          <LogoImage src={logoImg} alt="Logo" />
+          CareFirst
+        </Logo>
 
         <TopRow>
           <Socials>
@@ -259,12 +298,7 @@ export const Header: React.FC = () => {
           </Socials>
 
           <Actions>
-            <button className="download">
-              <MdOutlinePhoneAndroid /> Tải ứng dụng
-            </button>
-            <Link className="account" to="/account">
-              <MdPerson style={{fontSize: "16px"}}/> Tài khoản
-            </Link>
+            <Account />
             <LanguageSelect />
           </Actions>
         </TopRow>
@@ -280,64 +314,46 @@ export const Header: React.FC = () => {
 
           <Nav>
             <NavItem>
-              <Link to="/clinics">Cơ sở y tế ▾</Link>
-              <Dropdown>
-                <Link to="/clinics/phong-kham">Phòng khám</Link>
-                <Link to="/clinics/xet-nghiem">Xét nghiệm</Link>
-                <Link to="/clinics/tiem-chung">Tiêm chủng</Link>
-                <Link to="/clinics/y-te-tai-nha">Y tế tại nhà</Link>
-              </Dropdown>
+              <Link to="/clinics">Tất Cả</Link>
             </NavItem>
             <NavItem>
-              <Link to="/clinics">Dịch vụ y tế ▾</Link>
-              <Dropdown>
-                <Link to="/clinics/dat-kham-tai-co-so">Đặt khám tại cơ sở</Link>
-                <Link to="/clinics/dat-kham-chuyen-khoa">
-                  Đặt khám chuyên khoa
-                </Link>
-                <Link to="/clinics/dat-kham-theo-bac-si">
-                  Đặt khám theo bác sĩ
-                </Link>
-                <Link to="/clinics/dat-lich-xet-nghiem">
-                  Đặt lịch xét nghiệm
-                </Link>
-                <Link to="/clinics/-mua-thuoc">Mua thuốc</Link>
-                <Link to="/clinics/goi-kham-suc-khoe">Gói khám sức khỏe</Link>
-                <Link to="/clinics/dat-lich-tiem-chung">
-                  Đặt lịch tiêm chủng
-                </Link>
-                <Link to="/clinics/dat-kham-ngoai-gio">Đặt khám ngoài giờ</Link>
-                <Link to="/clinics/thanh-toan-vien-phi">
-                  Thanh toán viện phí
-                </Link>
-              </Dropdown>
-            </NavItem>
-            <Link to="/business">Khám sức khỏe doanh nghiệp</Link>
-            <NavItem>
-              <Link to="/clinics">Tin tức ▾</Link>
-              <Dropdown>
-                <Link to="/clinics/tin-dich-vu">Tin dịch vụ</Link>
-                <Link to="/clinics/tin-y-te">Tin Y tế</Link>
-              </Dropdown>
+              <Link to="/clinics">Tại Nhà</Link>
             </NavItem>
             <NavItem>
-              <Link to="/clinics">Hướng dẫn ▾</Link>
-              <Dropdown>
-                <Link to="/clinics/cai-dat-ung-dung">Cài đặt ứng dụng</Link>
-                <Link to="/clinics/dat-lich-kham">Đặt lịch khám</Link>
-                <Link to="/clinics/quy-trinh-di-kham">Quy trình đi khám</Link>
-                <Link to="/clinics/cau-hoi-thuong-gap">Câu hỏi thường gặp</Link>
-              </Dropdown>
+              <Link to="/clinics">Tại Viện</Link>
             </NavItem>
             <NavItem>
-              <Link to="/clinics">Liên hệ hợp tác ▾</Link>
-              <Dropdown>
-                <Link to="/clinics/co-so-y-te">Cơ sở y tế</Link>
-                <Link to="/clinics/phong-mach">Phòng mạch</Link>
-                <Link to="/clinics/quang-cao">Quảng cáo</Link>
-                <Link to="/clinics/tuyen-dung">Tuyển dụng</Link>
-                <Link to="/clinics/ve-carefirst">Về CareFirst</Link>
-              </Dropdown>
+              <Link to="/clinics">Sống Khỏe</Link>
+            </NavItem>
+            <NavItem style={{ paddingLeft: "200px" }}>
+              <Link to="/clinics">
+                <FaRegHandshake style={{ fontSize: "22px" }} />
+                Hợp Tác
+              </Link>
+            </NavItem>
+            <NavItem>
+              <Link to="/clinics">
+                <FaClockRotateLeft />
+                Lịch Hẹn
+              </Link>
+            </NavItem>
+            <NavItem>
+              <MenuButton onClick={() => setMenuOpen(!menuOpen)}>
+                <FiMenu />
+                {menuOpen && (
+                  <Dropdown style={{ right: 0, left: "auto" }}>
+                    <Link to="/">Trang chủ</Link>
+                    <Link to="/cam-nang">Cẩm nang</Link>
+                    <Link to="/hop-tac">Liên hệ hợp tác</Link>
+                    <Link to="/doanh-nghiep">Sức khỏe doanh nghiệp</Link>
+                    <Link to="/tuyen-dung">Tuyển dụng</Link>
+                    <Link to="/ve-chung-toi">Về CareFirst</Link>
+                    <Link to="/faq">Câu hỏi thường gặp</Link>
+                    <Link to="/dieu-khoan">Điều khoản sử dụng</Link>
+                    <Link to="/lien-he">Liên hệ</Link>
+                  </Dropdown>
+                )}
+              </MenuButton>
             </NavItem>
           </Nav>
         </BottomRow>

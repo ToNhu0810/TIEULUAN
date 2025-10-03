@@ -5,10 +5,12 @@ import appstore from "../../assets/app-store.png";
 import googleplay from "../../assets/google-play.png";
 
 const FooterWrapper = styled.footer`
+  @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap");
   background: #f9fbfc;
-  padding: 40px 80px 20px;
+  padding: 30px 80px 10px;
   border-top: 1px solid #eee;
   color: #0d1b2a;
+  font-family: "Poppins", sans-serif;
 
   .top {
     display: flex;
@@ -17,16 +19,16 @@ const FooterWrapper = styled.footer`
     flex-wrap: wrap;
     gap: 40px;
     margin-bottom: 30px;
-    max-width: 1000px;
+    max-width: 1020px;
     margin-left: auto;
     margin-right: auto;
   }
 
   .left {
-    max-width: 320px;
+    max-width: 380px;
 
     img.logo {
-      width: 160px;
+      width: 140px;
       margin-bottom: 10px;
     }
 
@@ -44,7 +46,7 @@ const FooterWrapper = styled.footer`
   .menus {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px 40px;
+    gap: 20px 35px;
     max-width: 700px;
   }
 
@@ -96,7 +98,7 @@ export const Footer = () => {
         <div className="top">
           <div className="left">
             <img src={logo} alt="carefirst" className="logo" />
-            <p style={{ fontSize: 18, fontWeight: 600 }}>CareFirst</p>
+            <p style={{ fontSize: "25px", fontWeight: "600" }}>CareFirst</p>
             <p>
               <strong>Địa chỉ:</strong> 123 - P.Xuân Khánh, Q.Ninh Kiều, TP.Cần
               Thơ
